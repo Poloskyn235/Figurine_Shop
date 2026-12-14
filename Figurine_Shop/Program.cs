@@ -9,7 +9,6 @@ namespace Figurine_Shop
 {
     internal static class Program
     {
-        
         [STAThread]
         static void Main()
         {

@@ -16,5 +16,37 @@ namespace Figurine_Shop.Forms
         {
             InitializeComponent();
         }
+
+        private void lblChoose_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnUser_Click(object sender, EventArgs e)
+        {
+            var userForm = new UserForm();
+            userForm.Show();
+
+            
+            this.Hide();
+        }
+
+        private void btnAdmin_Click(object sender, EventArgs e)
+        {
+            if (txtAdminPassword.Text == Settings.AdminPassword)
+            {
+                
+                var adminForm = new AdminForm();
+                adminForm.Show();
+                this.Hide();
+            }
+            else
+            {
+                
+                lblError.Text = "Неверный пароль";
+                txtAdminPassword.Clear();
+            }
+
+        }
     }
 }
