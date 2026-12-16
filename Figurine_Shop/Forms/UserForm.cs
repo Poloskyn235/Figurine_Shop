@@ -44,7 +44,13 @@ namespace Figurine_Shop.Forms
                 return;
             }
 
-            
+            if (!txtName.Text.Any(char.IsLetter))
+            {
+                lblError.Text = "Имя должно буквы";
+                txtName.Focus();
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(txtFigure.Text))
             {
                 lblError.Text = "Введите название фигурки";
@@ -122,6 +128,11 @@ namespace Figurine_Shop.Forms
         private void cmbCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void UserForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

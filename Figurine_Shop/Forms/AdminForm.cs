@@ -72,45 +72,31 @@ namespace Figurine_Shop
             dgvReviews.DataSource = filtered;
 
             
-            ConfigureColumns();
+            ConfigureColumns(dgvReviews);
 
             
             var critical = ReviewAnalyzer.GetCriticalReviews(filtered);
             dgvCritical.DataSource = null;
             dgvCritical.DataSource = critical;
-            ConfigureCriticalColumns();
+            ConfigureColumns(dgvCritical);
         }
 
-        
-        private void ConfigureColumns()
+
+        private void ConfigureColumns(DataGridView grid)
         {
-            if (dgvReviews.Columns.Count == 0) return;
+            if (grid.Columns.Count == 0) return;
 
-            dgvReviews.Columns["Id"].HeaderText = "№";
-            dgvReviews.Columns["UserName"].HeaderText = "Имя";
-            dgvReviews.Columns["FigureName"].HeaderText = "Фигурка";
-            dgvReviews.Columns["Category"].HeaderText = "Категория";
-            dgvReviews.Columns["Rating"].HeaderText = "Оценка";
-            dgvReviews.Columns["Comment"].HeaderText = "Отзыв";
-            dgvReviews.Columns["Date"].HeaderText = "Дата";
-            dgvReviews.Columns["Date"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
+            grid.Columns["Id"].HeaderText = "№";
+            grid.Columns["UserName"].HeaderText = "Имя";
+            grid.Columns["FigureName"].HeaderText = "Фигурка";
+            grid.Columns["Category"].HeaderText = "Категория";
+            grid.Columns["Rating"].HeaderText = "Оценка";
+            grid.Columns["Comment"].HeaderText = "Отзыв";
+            grid.Columns["Date"].HeaderText = "Дата";
+            grid.Columns["Date"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
         }
 
-        private void ConfigureCriticalColumns()
-        {
-            if (dgvCritical.Columns.Count == 0) return;
 
-            dgvCritical.Columns["Id"].HeaderText = "№";
-            dgvCritical.Columns["UserName"].HeaderText = "Имя";
-            dgvCritical.Columns["FigureName"].HeaderText = "Фигурка";
-            dgvCritical.Columns["Category"].HeaderText = "Категория";
-            dgvCritical.Columns["Rating"].HeaderText = "Оценка";
-            dgvCritical.Columns["Comment"].HeaderText = "Отзыв";
-            dgvCritical.Columns["Date"].HeaderText = "Дата";
-            dgvCritical.Columns["Date"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
-        }
-
-        
         private void UpdateStatistics()
         {
             
@@ -149,6 +135,11 @@ namespace Figurine_Shop
         private void btnApplyFilter_Click(object sender, EventArgs e)
         {
             ApplyFilter();
+        }
+
+        private void AdminForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
