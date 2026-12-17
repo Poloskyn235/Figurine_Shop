@@ -48,5 +48,10 @@ namespace Figurine_Shop.Forms
             }
 
         }
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -10,7 +10,8 @@ namespace Figurine_Shop
 {
     public partial class AdminForm : Form
     {
-        
+        private bool _closingProgrammatically = false;
+
         private List<Review> _allReviews = new List<Review>();
 
         public AdminForm()
@@ -122,6 +123,8 @@ namespace Figurine_Shop
 
         private void btnBack_Click(object sender, EventArgs e)
         {
+            _closingProgrammatically = true;
+
             var loginForm = new LoginForm();
             loginForm.Show();
             this.Close();
@@ -139,7 +142,8 @@ namespace Figurine_Shop
 
         private void AdminForm_FormClosed(object sender, FormClosedEventArgs e)
         {
-            Application.Exit();
+            if (!_closingProgrammatically)
+                Application.Exit();
         }
     }
 }

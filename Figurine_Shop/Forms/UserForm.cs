@@ -14,6 +14,7 @@ namespace Figurine_Shop.Forms
 {
     public partial class UserForm : Form
     {
+        private bool _closingProgrammatically = false;
         public UserForm()
         {
             InitializeComponent();
@@ -36,7 +37,6 @@ namespace Figurine_Shop.Forms
             
             lblError.Text = "";
 
-            
             if (string.IsNullOrWhiteSpace(txtName.Text))
             {
                 lblError.Text = "Введите имя";
@@ -58,7 +58,6 @@ namespace Figurine_Shop.Forms
                 return;
             }
 
-            
             if (cmbCategory.SelectedIndex < 0)
             {
                 lblError.Text = "Выберите категорию";
@@ -66,7 +65,6 @@ namespace Figurine_Shop.Forms
                 return;
             }
 
-            
             if (string.IsNullOrWhiteSpace(txtComment.Text))
             {
                 lblError.Text = "Введите текст отзыва";
@@ -74,7 +72,6 @@ namespace Figurine_Shop.Forms
                 return;
             }
 
-            
             int rating = (int)numRating.Value;
             if (rating < 1 || rating > 5)
             {
@@ -82,13 +79,10 @@ namespace Figurine_Shop.Forms
                 return;
             }
 
-            
             var reviews = ReviewStorage.Load();
 
-            
             int newId = reviews.Count > 0 ? reviews[reviews.Count - 1].Id + 1 : 1;
 
-            
             var review = new Review
             {
                 Id = newId,
@@ -100,7 +94,6 @@ namespace Figurine_Shop.Forms
                 Date = DateTime.Now
             };
 
-            
             reviews.Add(review);
             ReviewStorage.Save(reviews);
 
@@ -108,7 +101,6 @@ namespace Figurine_Shop.Forms
             MessageBox.Show("Спасибо! Ваш отзыв сохранён.", "Готово",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-            
             txtFigure.Clear();
             txtComment.Clear();
             numRating.Value = 5;
@@ -117,7 +109,8 @@ namespace Figurine_Shop.Forms
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            
+            _closingProgrammatically = true;
+
             var loginForm = new LoginForm();
             loginForm.Show();
 
@@ -132,7 +125,8 @@ namespace Figurine_Shop.Forms
 
         private void UserForm_FormClosed(object sender, FormClosedEventArgs e)
         {
-            Application.Exit();
+            if (!_closingProgrammatically)
+                Application.Exit();
         }
     }
 }
